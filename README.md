@@ -111,6 +111,20 @@ Pass `record_options` to `spectator_sport_script_tags` to set rrweb's privacy op
 
 This example records the layout and the clicks, with every text node and input value replaced by `*`. Other useful options are `block_selector`, which replaces matching elements with an empty placeholder of the same size, and `mask_input_options`, which masks only some input types. See [rrweb's options](https://github.com/rrweb-io/rrweb/blob/master/guide.md#record-options) for the full list. Only options that can be written as JSON can be passed. Page URLs are recorded as they are.
 
+## Recording only some pages
+
+To record only pages you choose, load the script in opt-in mode and call `spectator_sport_record_page` in the templates to record:
+
+```erb
+<%# app/views/layouts/application.html.erb %>
+<%= spectator_sport_script_tags(opt_in: true) %>
+
+<%# app/views/onboarding/show.html.erb %>
+<%= spectator_sport_record_page %>
+```
+
+In opt-in mode, a page without the tag is treated as if it rendered `spectator_sport_stop_recording`. Recording also stops when a Turbo visit leads to such a page. A page you forget is not recorded, which suits pages that may show personal or sensitive data. `spectator_sport_stop_recording` still wins when a page renders both.
+
 ## Dashboard authorization
 
 It is advisable to manually install and set up authorization for the **Player Dashboard** and refrain from making it public. 
