@@ -9,6 +9,8 @@ Rails.application.routes.draw do
       get :error
       get :stopped
       get :masked
+      get :opt_in_marked
+      get :opt_in_unmarked
     end
   end
 end
