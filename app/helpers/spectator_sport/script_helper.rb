@@ -7,7 +7,11 @@ module SpectatorSport
     # <tt>record_options: { mask_all_inputs: true, mask_text_selector: "*" }</tt>.
     # Keys may be snake_case or rrweb's own camelCase. Pass <tt>opt_in: true</tt>
     # to record only pages that render +spectator_sport_record_page+.
-    def spectator_sport_script_tags(mounted_as: :spectator_sport, record_options: nil, opt_in: false)
+    #
+    # Pass +keep_attributes+ to mask the value of every other attribute, e.g.
+    # <tt>keep_attributes: %w[class style id type]</tt>. rrweb masks text and
+    # input values but records attributes such as +title+ and +alt+ as they are.
+    def spectator_sport_script_tags(mounted_as: :spectator_sport, record_options: nil, opt_in: false, keep_attributes: nil)
       routes = public_send(mounted_as) if respond_to?(mounted_as)
       unless routes.respond_to?(:events_path)
         raise ActionController::UrlGenerationError, "SpectatorSport::Engine is not mounted as `#{mounted_as}`. " \
@@ -18,6 +22,7 @@ module SpectatorSport
       data = {}
       data[:record_options] = record_options.transform_keys { |key| key.to_s.camelize(:lower) }.to_json if record_options
       data[:opt_in] = true if opt_in
+      data[:keep_attributes] = keep_attributes.map(&:to_s).to_json if keep_attributes
       tag.script defer: true, src: routes.events_path(format: :js), data: data
     end
 

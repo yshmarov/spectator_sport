@@ -50,6 +50,14 @@ describe SpectatorSport::ScriptHelper, type: :helper do
       expect(helper.spectator_sport_script_tags(opt_in: true)).to include('data-opt-in="true"')
     end
 
+    it "passes the attributes to keep to the recorder" do
+      draw_routes { mount SpectatorSport::Engine, at: "/spectator_sport" }
+
+      tag = helper.spectator_sport_script_tags(keep_attributes: [ :class, "style" ])
+
+      expect(JSON.parse(Nokogiri::HTML.fragment(tag).at("script")["data-keep-attributes"])).to eq(%w[class style])
+    end
+
     it "raises a helpful error when the engine is not mounted as the given name" do
       draw_routes { mount SpectatorSport::Engine, at: "/spectator_sport" }
 
