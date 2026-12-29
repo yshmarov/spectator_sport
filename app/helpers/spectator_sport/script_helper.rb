@@ -3,9 +3,9 @@ module SpectatorSport
     # Pass +mounted_as+ when the engine is mounted with a different +as:+ option
     # or within a namespace, e.g. <tt>mounted_as: :admin_spectator_sport</tt>
     #
-    # Pass <tt>opt_in: true</tt> to record only pages that render
+    # Pass <tt>recording_enabled_by_default: false</tt> to record only pages that render
     # +spectator_sport_record_page+.
-    def spectator_sport_script_tags(mounted_as: :spectator_sport, opt_in: false)
+    def spectator_sport_script_tags(mounted_as: :spectator_sport, recording_enabled_by_default: true)
       routes = public_send(mounted_as) if respond_to?(mounted_as)
       unless routes.respond_to?(:events_path)
         raise ActionController::UrlGenerationError, "SpectatorSport::Engine is not mounted as `#{mounted_as}`. " \
@@ -13,7 +13,7 @@ module SpectatorSport
                                                     "or pass the name it is mounted as, e.g. `spectator_sport_script_tags(mounted_as: :admin_spectator_sport)`."
       end
 
-      tag.script defer: true, src: routes.events_path(format: :js), data: ({ opt_in: true } if opt_in)
+      tag.script defer: true, src: routes.events_path(format: :js), data: ({ recording_enabled_by_default: false } unless recording_enabled_by_default)
     end
 
     def spectator_sport_tag_recording(tag_value)

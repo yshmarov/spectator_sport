@@ -147,8 +147,8 @@ const RECORDING_LABEL_SELECTOR = 'meta[name="spectator-sport-recording-label"]';
 const STOP_SELECTOR = 'meta[name="spectator-sport-stop"]';
 const RECORD_SELECTOR = 'meta[name="spectator-sport-record"]';
 const RECORDING_CONTROL_SELECTOR = `${STOP_SELECTOR}, ${RECORD_SELECTOR}`;
-// In opt-in mode only pages that render spectator_sport_record_page are recorded.
-const OPT_IN = document.currentScript.dataset.optIn === "true";
+// When false, only pages that render spectator_sport_record_page are recorded.
+const RECORDING_ENABLED_BY_DEFAULT = document.currentScript.dataset.recordingEnabledByDefault !== "false";
 
 const CustomEvents = {
   LABEL: "spectator_sport:label",
@@ -540,7 +540,7 @@ class HistoryWatcher {
 
 function isStopped() {
   if (document.querySelector(STOP_SELECTOR)) return true;
-  return OPT_IN && !document.querySelector(RECORD_SELECTOR);
+  return !RECORDING_ENABLED_BY_DEFAULT && !document.querySelector(RECORD_SELECTOR);
 }
 
 class PageLifecycleManager {

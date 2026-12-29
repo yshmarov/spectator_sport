@@ -103,17 +103,17 @@ This is useful when navigating via Turbo to pages that shouldn't be recorded —
 
 ## Recording only some pages
 
-To record only pages you choose, load the script in opt-in mode and call `spectator_sport_record_page` in the templates to record:
+To record only pages you choose, turn off recording by default and call `spectator_sport_record_page` in the templates to record:
 
 ```erb
 <%# app/views/layouts/application.html.erb %>
-<%= spectator_sport_script_tags(opt_in: true) %>
+<%= spectator_sport_script_tags(recording_enabled_by_default: false) %>
 
 <%# app/views/onboarding/show.html.erb %>
 <%= spectator_sport_record_page %>
 ```
 
-In opt-in mode, a page without the tag is treated as if it rendered `spectator_sport_stop_recording`. Recording also stops when a Turbo visit leads to such a page. A page you forget is not recorded, which suits pages that may show personal or sensitive data. `spectator_sport_stop_recording` still wins when a page renders both.
+With `recording_enabled_by_default: false`, a page without the tag is treated as if it rendered `spectator_sport_stop_recording`. Recording also stops when a Turbo visit leads to such a page. A page you forget is not recorded, which suits pages that may show personal or sensitive data. `spectator_sport_stop_recording` still wins when a page renders both.
 
 ## Dashboard authorization
 
