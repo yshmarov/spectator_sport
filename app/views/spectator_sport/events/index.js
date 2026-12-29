@@ -134,7 +134,7 @@ function log(...args) {
 }
 
 const POST_URL = new URL("./events", document.currentScript.src).href;
-const RECORD_OPTIONS = JSON.parse(document.currentScript.dataset.recordOptions || "{}");
+const RRWEB_OPTIONS = JSON.parse(document.currentScript.dataset.rrwebOptions || "{}");
 // rrweb masks text and input values, not attributes. When the page lists the attributes
 // to keep, every other attribute is recorded with its value masked.
 const KEEP_ATTRIBUTES = document.currentScript.dataset.keepAttributes
@@ -250,7 +250,7 @@ class Recorder {
   start() {
     if (!this.stopRrwebCallback) {
       this.stopRrwebCallback = rrwebRecord({
-        ...RECORD_OPTIONS,
+        ...RRWEB_OPTIONS,
         emit: this.events.add.bind(this.events),
       });
     }
