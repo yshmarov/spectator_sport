@@ -35,12 +35,12 @@ describe SpectatorSport::ScriptHelper, type: :helper do
       expect(helper.spectator_sport_script_tags(mounted_as: :foo_bar_spectator_sport)).to include('src="/foo/bar/spectator_sport/events.js"')
     end
 
-    it "passes record options to the recorder with rrweb's camelCase keys" do
+    it "passes rrweb options to the recorder with rrweb's camelCase keys" do
       draw_routes { mount SpectatorSport::Engine, at: "/spectator_sport" }
 
-      tag = helper.spectator_sport_script_tags(record_options: { mask_all_inputs: true, maskTextSelector: "*" })
+      tag = helper.spectator_sport_script_tags(rrweb_options: { mask_all_inputs: true, maskTextSelector: "*" })
 
-      options = JSON.parse(Nokogiri::HTML.fragment(tag).at("script")["data-record-options"])
+      options = JSON.parse(Nokogiri::HTML.fragment(tag).at("script")["data-rrweb-options"])
       expect(options).to eq("maskAllInputs" => true, "maskTextSelector" => "*")
     end
 
